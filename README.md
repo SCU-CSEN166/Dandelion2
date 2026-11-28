@@ -29,16 +29,16 @@ This public repository uses team-created synthetic WhatsApp examples and public 
 
 ### 1. Problem formulation and social impact
 - **Problem:** What specific task are you solving?
-  - With Dandelion Africa, data is given to us using WhatsApp exports, and that data, including audio, needs to be transcribed into text, processed, and returned as a structured output. Importantly, we only want to collect and extract relevant, anonymized data.
+  - Dandelion Africa will receive unstructured field reports through WhatsApp in the form of audio (voice notes) and/or text messages. Our goal is to convert these messages into relevant, anonymized, and structured records that can help support the staff and help with their decision-making. 
 - **Intended users:** Who would use the system, and for what decisions or activities?
   - Dandelion Africa staff would use the system to review and organize field reports more quickly than manually reviewing all field reports. Primarily, staff would be most involved in verifying records produced to ensure accuracy.
 - **Inputs and outputs:** What will the system receive and produce? Give one concrete example.
   - The system will receive WhatsApp data, including text and audio, and it will produce structured records with specific details such as activity type, date, location, participant count, services provided, referrals, and outcomes.
   - Example: "Today we held a reproductive health session in Nakuru with 35 women," and our program would categorize this message as a health/wellbeing activity, include the number of women, and anonymize private PII, where public locations like Nakuru can stay visible. 
 - **Success criteria:** What would make the system useful and reliable?
-  - This system will be useful only if it can be relied upon to produce accurate results that can be useful to Dandelion staff. This, of course, means every model we implement must be very accurate, such as speech-to-text being properly transcribed, names and other PII being properly anonymized, and relevant/important information being properly identified and extracted. As this system will never be perfect, providing a confidence score for our results can allow staff to make the final judgment.
+  - This system will be useful only if it can be relied upon to produce accurate results that can be useful to Dandelion staff. This, of course, means every model we implement must be very accurate, such as speech-to-text being properly transcribed, names and other PII being properly anonymized, and relevant/important information being properly identified and extracted. Because model predictions are not guaranteed to be accurate, the system should communicate uncertainty and identify records that may require human review. Dandelion Staff will have the responsibility of verifying information before using it in official reports.
 - **Constraints and risks:** [e.g., privacy, missing data, hallucinations, language coverage, human verification]
-  - One important constraint we face is that we do not have Dandelion Africa's real WhatsApp data. We are overcoming this by collecting data from Hugging Face, as well as our own WhatsApp data to test our system. Of course, this is not perfect, as our data will not perfectly match the data from Dandelion Africa, so ensuring our system can adapt to the true data will be very important.
+  - One important constraint we face is that we do not have Dandelion Africa's real WhatsApp data. To address this limitation, we plan to use publicly available datasets from Hugghing Face and synthetic WhatsApp conversations we will create which will include a mix of voice/text messages. These datasets may not fully represent Dandelion Africa's real messages, accents, languages, or recording conditions, so ensuring our system can adapt to the true data will be very important.
 
 ### 2. Proposed technical approach
 - **Pipeline:**
