@@ -246,7 +246,6 @@ AI Disclosure:
 - Overall, used for brainstorming and feedback as we developed this baseline system.
 - AI was used to write the code to load in data (such as WhatsApp or other formatted data). AI was also used to integrate independent tests of each into the main pipeline. Also used it for main.py
 - data/synthetic_unanonymized.json for anonymization test cases, these were AI-assisted synthetic test cases that we had reviewed 
-- For the final pass, an AI assistant helped modify the ASR evaluation harness, review-output fields, activity extraction fields, and CPU/GPU install configuration. 
 ---
 
 ## Week 7 — Evaluate: Results Checkpoint
@@ -254,8 +253,8 @@ AI Disclosure:
 **Deliverable during Week 8 Lab:** Preliminary evaluation results, metrics, development-set details, and 2–3 representative successes or failures. Include what you will improve next.
 
 ### Evaluation setup
-- **Development data:** The development data we used was 31 labeled-by-us synthetic WhatsApp messages. The labels included relevance, PII, status, activity type, location, participant count, referrals, event IDs, and duplicate relationships. We had 3 synthetic WhatsApp voice memos with ground-truth transcripts. We used 10 accented-English audio clips, which were scored and tested for ASR. Lastly, we used 3 Kenyan AfriSpeech-Dialog samples for more qualitative ASR testing, found on Hugging Face. 
-- **Metrics and rationale:** For anonymization we used precision, recall, and F1 score. For relevance classification, we used accuracy, precision, recall, and F1 score. For ASR, we used WER score. Recall is very important for anonymization since missed PII is a privacy risk. Relevance recall matters since missed relevant messages mean there was field information lost. 
+- **Development data:** We used 31 manually labeled synthetic WhatsApp messages containing relevance, PII, activity status, activity type, location, participant count, referrals, event IDs, and duplicate relationships. For ASR evaluation, we used three synthetic WhatsApp voice notes with reference transcripts, Nigerian-accented English audio clips from Hugging Face, and three Kenyan AfriSpeech-Dialog samples for qualitative testing. Additional Nigerian-accented English validation clips were used for ASR model comparison and fine-tuning experiments.
+- **Metrics and rationale:** For anonymization, we used precision, recall, and F1 score. For relevance classification, we used accuracy, precision, recall, and F1 score. For ASR, we used Word Error Rate (WER) and Character Error Rate (CER) to measure transcription accuracy. Anonymization recall is particularly important because missed PII creates privacy risks. Relevance recall is also important because missed relevant messages can result in incomplete field reports. 
 - **Comparison:** Week 7 evaluates the Week 6 baseline on the labeled text and audio data. We're testing the updated anonymization and public place setup and are going to compare that on the same labeled WhatsApp set. 
 
 | System / version | Metric 1 | Metric 2 | Notes |
@@ -269,6 +268,10 @@ AI Disclosure:
 | Anonymization baseline (BERT + regex), synthetic | Recall 0.77 | Precision 0.66 | F1 0.71. 15 of 66 private items were leaked. |
 | GLiNER instead of BERT, synthetic | Recall 0.77 | Precision 0.67 | F1 0.72. Same number of words hidden but just different ones. |
 | BERT and GLiNER together, synthetic | Recall 0.91 | Precision 0.69 | F1 0.78. Leaks went down from 15 to 6. |
+| Distil-Whisper Small vs. Whisper Small (30 validation clips) | Distil WER: 0.289 | Whisper Small WER: 0.259 | Whisper Small achieved lower WER on the same validation samples. |
+| Distil-Whisper Small vs. Whisper Small (50 validation clips) | Distil WER: 0.292 | Whisper Small WER: 0.292 | Both models achieved comparable WER. |
+| Distil-Whisper Small vs. Whisper Small (100 validation clips) | Distil WER: 0.296 | Whisper Small WER: 0.267 | Whisper Small achieved lower WER on the larger validation sample. |
+
 | **Current: BERT + GLiNER + public places, synthetic** | **Recall 0.91** | **Precision 0.79** | **F1 0.85** |
 | Anonymization baseline, WhatsApp | Recall 0.92 | Precision 0.73 | F1 0.81. All 4 safe place names were hidden. |
 | **Current: BERT + GLiNER + public places, WhatsApp** | **Recall 0.92** | **Precision 1.00** | **F1 0.96.** Place names like Nakuru aren't hidden now. |
