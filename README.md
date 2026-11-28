@@ -96,6 +96,9 @@ Once we have our data, we will need to ensure it has names and locations for our
 | Precision | Measures how much of the masked information should actually be hidden | TP / (TP + FP), where FP is public information that was incorrectly masked | Preserve useful public information while protecting private information. |
 | F1 | Balances precision and recall for classification and anonymization | 2 × precision × recall / (precision + recall) | Compare against a simple keyword baseline. |
 | Confusion matrix | Shows true positives, false positives, true negatives, and false negatives | Compare predicted and expected labels | Use it to understand the types of mistakes, not just the overall score. |
+| Word Error Rate (WER) | Measures word-level transcription errors | (Substitutions + Deletions + Insertions) / Reference word count | Minimize transcription errors |
+| Character Error Rate (CER) | Measures character-level transcription errors | (Character substitutions + deletions + insertions) / Reference character count | Minimize spelling and character-level errors |
+| ASR inference runtime | Measures computational efficiency | Time required to transcribe the same audio samples | Balance transcription accuracy and computational cost |
 
 - **Evaluation examples:** We will use our synthetic dataset, for which we will know how many anonymizations are needed and what data needs to be extracted. We can run our model on that data and compare the results against the known answer.
 - **Human verification:** Either our Data Collection team member or classification and anonymization team member will oversee our test results against the expected answers from our data to determine if any of our classifiers are performing badly.
