@@ -277,7 +277,7 @@ AI Disclosure:
 | **Current: BERT + GLiNER + public places, WhatsApp** | **Recall 0.92** | **Precision 1.00** | **F1 0.96.** Place names like Nakuru aren't hidden now. |
 | Relevance baseline (completed only), WhatsApp | Recall 0.74 | Precision 0.91 | F1 0.82, accuracy 0.71. It missed 7 relevant messages, and 4 of them were future planned events. |
 | Relevance, future plans count as relevant, WhatsApp | Recall 1.00 | Precision 0.90 | F1 0.95, accuracy 0.90. Looks better but could be better. |
-| Fine-tuned Whisper Small, 100 Nigerian-accented English validation clips | WER 0.216, down from 0.321 | - | Fine-tuning our model improved WER on these clips. |
+| Whisper Small fine-tuning on Nigerian-accented English | Original WER: 0.321 | Fine-tuned WER: 0.216 | Fine-tuning reduced WER on 100 validation clips by approximately 32.7% relative to the original model. |
 
 ![Extraction Data](screenshots/extraction_results.png)
 
