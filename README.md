@@ -2,7 +2,7 @@
 
 **Team:** D2<br>
 **Challenge:** Dandelion<br>
-**Team members:** Prableen, Priyanka, Risha, Oliver<br>
+**Team members:** Prableen Kakar, Priyanka Ganguly, Risha Desai, Oliver Ortiz<br>
 **Repository:** https://github.com/SCU-CSEN166/Dandelion2<br>
 **Last updated:** 11-28-26
 
