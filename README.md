@@ -328,7 +328,17 @@ This is the relevance result when planned events count as relevant. It found all
 
 - **Submitted system version/commit:** https://github.com/SCU-CSEN166/Dandelion2/commit/e35da5f04db92f3edc9932caa8dff315902ea8e8 
 - **Hidden-test metrics and leaderboard result:** 
-Overall, participant extraction worked the best as it got every case correct. Activity type and relevance both performed as expected, as they each got around an 88% F1 score. Anonymization also performed well with an F1 score of 94%. However, duplicate detection scored a 0 on F1 simply because it was not fully implemented in the version we tested.
+- **Hidden-test metrics and leaderboard result:**
+
+| Component | Initial hidden-test performance |
+|---|---|
+| Participant count extraction | All cases correct |
+| Activity type extraction | Approximately 0.88 F1 |
+| Relevance classification | Approximately 0.88 F1 |
+| PII anonymization | Approximately 0.94 F1 |
+| Duplicate detection | 0.00 F1 |
+
+Participant count extraction performed the best in the initial hidden-test evaluation. Duplicate detection scored a 0 on F1 simply because it was not fully implemented in the version we tested.
 
 - **Difference from development results:** Compared to our week 7 model, this updated model works a lot better. Notably, for extraction, participant count and activity type both got around 50% for the F1 score. However, for this hidden test set, our model got ~88% for both metrics, which is a great improvement. Our other models, such as anonymization and classification, performed about the same, getting about a 90% F1 score compared to Week 7 developmental data.
 
