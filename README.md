@@ -151,10 +151,18 @@ Data:
 - [Nigerian-accented English dataset](https://huggingface.co/datasets/benjaminogbonna/nigerian_accented_english_dataset): Used 10 audio clips with reference transcripts to conduct preliminary ASR evaluation using WER and CER.
 - [AfriSpeech-Dialog](https://huggingface.co/datasets/introhealth/afrispeech-dialog): Filtered to Kenya (country = KE), resulting in nine Kenyan conversations in Swahili-accented English. We selected the first 30 seconds of three conversations for qualitative ASR evaluation. These results were saved in two CSV files: [Distil-Whisper results](data/afrispeech_kenya_distilwhisper_results.csv) and [ASR model comparison](data/afrispeech_kenya_model_comparison.csv).
 
-- **Example 1:** 
+#### Example 1: PII Anonymization
 
-Input: `uv run main.py --message "Grace Wanjiru is handling them. Her number is 0712 345 678 if the clinic needs to reach her."`
-Output: {
+**Input:**
+
+```bash
+uv run main.py --message "Grace Wanjiru is handling them. Her number is 0712 345 678 if the clinic needs to reach her."
+```
+
+**Output:**
+
+```json
+{
   "id": "cli:0",
   "conversation": null,
   "timestamp": null,
@@ -168,11 +176,22 @@ Output: {
   "referrals": null,
   "needs_review": []
 }
-Expected Behavior: The model should recognize Grace Wanjiru as a person and mask it as [PERSON]. 0712 345 678 should be recognized as a phone number and masked as [PHONE]. The rest of the sentence should be kept readable. This message doesn't provide a full field event report, so activity/count/referral fields can stay empty or be labeled as null. 
+```
 
-- **Example 2:** 
-Input: `uv run main.py --message "Today we held a family planning out outreach in Nakuru. 31 women attended and 4 were referred to the clinic for follow-up."`
-Output: {
+**Expected Behavior:** The system should recognize and mask the person's name as `[PERSON]` and the phone number as `[PHONE]` while preserving the readability of the remaining message. Since this message does not describe a complete field activity, the activity, participant count, and referral fields may remain unspecified or null.
+
+#### Example 2: Structured Information Extraction
+
+**Input:**
+
+```bash
+uv run main.py --message "Today we held a family planning out outreach in Nakuru. 31 women attended and 4 were referred to the clinic for follow-up."
+```
+
+**Output:**
+
+```json
+{
   "id": "cli:0",
   "conversation": null,
   "timestamp": null,
@@ -186,7 +205,12 @@ Output: {
   "referrals": 4,
   "needs_review": []
 }
-Expected Behavior: We expected the message to be classified as relevant, detect that the activity was completed, have the activity type show "family planning outreach," have the participant count as 31, referrals as 4, and anonymize the location according to the week 6 baseline behavior we had. At the end, these fields should be outputted in the structured results. 
+```
+
+**Expected Behavior:** The system should classify the message as relevant, identify the activity as completed family planning outreach, extract the participant count of 31, and identify four referrals. Under the Week 6 baseline anonymization policy, the location is masked as `[LOCATION]`.
+
+**Baseline Limitation:** Public locations such as Nakuru were unnecessarily anonymized in this version of the pipeline, reducing the usefulness of the extracted records. This limitation was addressed in later iterations.
+
 
 ### Attempts and outcomes
 | Attempt / change | Worked? (Yes / Partly / No) | Evidence (output, metric, link) | What we learned / next step |
