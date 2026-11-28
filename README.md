@@ -59,7 +59,7 @@ Our current plan is to use pretrained models from Hugging Face and analyze how w
 - **Proposed models/tools:**
 
 distil-whisper/distil-small.en (https://huggingface.co/distil-whisper/distil-small.en)
-Speech-to-text model that translates spoken English into text.
+Speech-to-text model that transribes spoken English into written English (text).
 
 facebook/bart-large-mnli (https://huggingface.co/facebook/bart-large-mnli) 
 Sort text into categories, including relevant or irrelevant.
