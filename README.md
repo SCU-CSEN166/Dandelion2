@@ -271,7 +271,6 @@ AI Disclosure:
 | Distil-Whisper Small vs. Whisper Small (30 validation clips) | Distil WER: 0.289 | Whisper Small WER: 0.259 | Whisper Small achieved lower WER on the same validation samples. |
 | Distil-Whisper Small vs. Whisper Small (50 validation clips) | Distil WER: 0.292 | Whisper Small WER: 0.292 | Both models achieved comparable WER. |
 | Distil-Whisper Small vs. Whisper Small (100 validation clips) | Distil WER: 0.296 | Whisper Small WER: 0.267 | Whisper Small achieved lower WER on the larger validation sample. |
-
 | **Current: BERT + GLiNER + public places, synthetic** | **Recall 0.91** | **Precision 0.79** | **F1 0.85** |
 | Anonymization baseline, WhatsApp | Recall 0.92 | Precision 0.73 | F1 0.81. All 4 safe place names were hidden. |
 | **Current: BERT + GLiNER + public places, WhatsApp** | **Recall 0.92** | **Precision 1.00** | **F1 0.96.** Place names like Nakuru aren't hidden now. |
