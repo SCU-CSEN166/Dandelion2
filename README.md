@@ -148,8 +148,8 @@ Models:
 Data:
 - data/WhatsAppExports/export2 is WhatsApp data we created to test data actually from WhatsApp. We then manually labeled that data in data/whatsapp_labels.json.
 - We also have labeled anonymization data generated with the help of AI and human review to evaluate our anonymization model with fake PII.
-- Testing with accented audio messages from the Hugging Face dataset: https://huggingface.co/datasets/benjaminogbonna/nigerian_accented_english_dataset
-- Tested with data from introhealth/afrispeech-dialog, which was filtered to country = KE; there were 9 Kenyan conversations available in Swahili-accented English, and the domain was general. We selected 3 conversations and tested the first 30 seconds of each for more speech-to-text robustness testing. Then these results were saved as two CSV files. 
+- [Nigerian-accented English dataset](https://huggingface.co/datasets/benjaminogbonna/nigerian_accented_english_dataset): Used 10 audio clips with reference transcripts to conduct preliminary ASR evaluation using WER and CER.
+- [AfriSpeech-Dialog](https://huggingface.co/datasets/introhealth/afrispeech-dialog): Filtered to Kenya (country = KE), resulting in nine Kenyan conversations in Swahili-accented English. We selected the first 30 seconds of three conversations for qualitative ASR evaluation. These results were saved in two CSV files: [Distil-Whisper results](data/afrispeech_kenya_distilwhisper_results.csv) and [ASR model comparison](data/afrispeech_kenya_model_comparison.csv).
 
 - **Example 1:** 
 
