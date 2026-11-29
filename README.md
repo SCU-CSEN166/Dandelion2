@@ -462,6 +462,7 @@ Anonymization is important because names and phone numbers are protected, as wel
 
 ## Current example input and output
 !uv run main.py --message "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up."
+
 Output:
 {
   "id": "cli:0",
@@ -469,25 +470,27 @@ Output:
   "timestamp": null,
   "sender": null,
   "text": "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up.",
-  "relevance_score": 0.94,
+  "relevance_score": 0.968,
   "status": "completed",
   "activity_type": "family planning outreach",
-  "activity_description": "family planning outreach",
+  "activity_description": "Today we held a family planning outreach in Nakuru with 31 women.",
   "location": "Nakuru",
   "participant_count": 31,
   "referrals": 4,
+  "extraction_review_fields": [
+    "referrals"
+  ],
   "duplicate_of": null,
-  "uncertain": false,
   "needs_review": true,
   "review_reasons": [
-    "audio or extracted record should be verified by staff"
-    ]
+    "Verify the extracted referrals."
+  ]
 }
 
-This example above explains how the final system can identify a relevant field activity, extract the activity and participant information, and keep a reviewed public location like Nakuru still visible. The final output also includes review fields so Dandelion staff can verify records instead of treating the model output as automatically correct.
+This example above explains that the final system identified the message as a relevant completed activity, extracted the family planning outreach, kept the public location of Nakuru visible, identified the 31 participants and 4 referrals, and didn't mark this message as a duplicate. The system also made sure the output was marked for human review since the extracted referral value needs to be verified. 
 
 Difference from Week 6 example:
-Nakuru is preserved instead of becoming `[LOCATION]`. activity_description, uncertain, `needs_review` , and `review_reasons` exist. 
+Nakuru is now preserved instead of being masks as `[LOCATION]`, the final output includes activity_description, duplicate information, extraction_review_fields, needs_review, and review_reasons. The system also can tell staff when part of the extracted record needs to be checked by humans manually. 
 
 ## Setup and Reproducibility
 
