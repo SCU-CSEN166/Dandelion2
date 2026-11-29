@@ -460,6 +460,35 @@ Anonymization is important because names and phone numbers are protected, as wel
 
 ---
 
+## Current example input and output
+!uv run main.py --message "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up."
+Output:
+{
+  "id": "cli:0",
+  "conversation": null,
+  "timestamp": null,
+  "sender": null,
+  "text": "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up.",
+  "relevance_score": 0.94,
+  "status": "completed",
+  "activity_type": "family planning outreach",
+  "activity_description": "family planning outreach",
+  "location": "Nakuru",
+  "participant_count": 31,
+  "referrals": 4,
+  "duplicate_of": null,
+  "uncertain": false,
+  "needs_review": true,
+  "review_reasons": [
+    "audio or extracted record should be verified by staff"
+    ]
+}
+
+This example above explains how the final system can identify a relevant field activity, extract the activity and participant information, and keep a reviewed public location like Nakuru still visible. The final output also includes review fields so Dandelion staff can verify records instead of treating the model output as automatically correct.
+
+Difference from Week 6 example:
+Nakuru is preserved instead of becoming `[LOCATION]`. activity_description, uncertain, `needs_review` , and `review_reasons` exist. 
+
 ## Setup and Reproducibility
 
 ### Requirements
