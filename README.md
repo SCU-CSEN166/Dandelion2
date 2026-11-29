@@ -461,6 +461,9 @@ Anonymization is important because names and phone numbers are protected, as wel
 ---
 
 ## Current example input and output
+
+**Input:**
+```bash
 !uv run main.py --message "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up."
 
 Output:
@@ -486,6 +489,7 @@ Output:
     "Verify the extracted referrals."
   ]
 }
+```
 
 This example above explains that the final system identified the message as a relevant completed activity, extracted the family planning outreach, kept the public location of Nakuru visible, identified the 31 participants and 4 referrals, and didn't mark this message as a duplicate. The system also made sure the output was marked for human review since the extracted referral value needs to be verified. 
 
@@ -581,6 +585,8 @@ Dandelion2/
 ├── README.md
 ├── main.py
 ├── pyproject.toml
+├── notebooks/
+│   └── priyanka_asr_model_evaluation.ipynb
 ├── src/
 │   ├── anonymize.py, duplicates.py, extract.py, relevance.py, transcribe.py
 │   └── evaluation/ # evaluation scripts
