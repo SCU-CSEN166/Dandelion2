@@ -465,8 +465,10 @@ Anonymization is important because names and phone numbers are protected, as wel
 **Input:**
 ```bash
 !uv run main.py --message "Today we held a family planning outreach in Nakuru with 31 women. Four participants were referred to the clinic for follow-up."
+```
 
-Output:
+**Output:**
+```json
 {
   "id": "cli:0",
   "conversation": null,
@@ -494,7 +496,7 @@ Output:
 This example above explains that the final system identified the message as a relevant completed activity, extracted the family planning outreach, kept the public location of Nakuru visible, identified the 31 participants and 4 referrals, and didn't mark this message as a duplicate. The system also made sure the output was marked for human review since the extracted referral value needs to be verified. 
 
 Difference from Week 6 example:
-Nakuru is now preserved instead of being masks as `[LOCATION]`, the final output includes activity_description, duplicate information, extraction_review_fields, needs_review, and review_reasons. The system also can tell staff when part of the extracted record needs to be checked by humans manually. 
+Nakuru is now preserved instead of being masked as `[LOCATION]`, the final output includes `activity_description`, duplicate information, `extraction_review_fields`, `needs_review`, and `review_reasons`. The system also can tell staff when part of the extracted record needs to be checked by humans manually. 
 
 ## Setup and Reproducibility
 
