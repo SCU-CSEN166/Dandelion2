@@ -590,7 +590,7 @@ Dandelion2/
 ├── notebooks/
 │   └── priyanka_asr_model_evaluation.ipynb
 ├── src/
-│   ├── anonymize.py, duplicates.py, extract.py, relevance.py, transcribe.py
+│   ├── anonymize.py, duplicates.py, extract.py, relevance.py, transcribe.py, config.py
 │   └── evaluation/ # evaluation scripts
 ├── data/ # development/test data and evaluation ground truth
 ├── output/ # saved reports and evaluation results
