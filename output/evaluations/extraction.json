@@ -7,24 +7,24 @@
     "records": 31,
     "fields": {
       "status": {
-        "TP": 12,
-        "FP": 12,
-        "FN": 19,
+        "TP": 10,
+        "FP": 14,
+        "FN": 21,
         "TN": 0,
-        "accuracy": 0.3870967741935484,
-        "precision": 0.5,
-        "recall": 0.3870967741935484,
-        "f1": 0.43636363636363634
+        "accuracy": 0.3225806451612903,
+        "precision": 0.4166666666666667,
+        "recall": 0.3225806451612903,
+        "f1": 0.36363636363636365
       },
       "activity_type": {
-        "TP": 6,
-        "FP": 7,
-        "FN": 9,
-        "TN": 15,
-        "accuracy": 0.6774193548387096,
-        "precision": 0.46153846153846156,
-        "recall": 0.4,
-        "f1": 0.42857142857142855
+        "TP": 7,
+        "FP": 4,
+        "FN": 8,
+        "TN": 16,
+        "accuracy": 0.7419354838709677,
+        "precision": 0.6363636363636364,
+        "recall": 0.4666666666666667,
+        "f1": 0.5384615384615384
       },
       "activity_description": null,
       "location": {
@@ -61,8 +61,8 @@
     "confusion_matrices": {
       "status": {
         "completed": {
-          "completed": 8,
-          "neither": 11,
+          "completed": 6,
+          "neither": 13,
           "null": 3
         },
         "neither": {
@@ -77,22 +77,19 @@
       },
       "activity_type": {
         "family planning outreach": {
-          "family planning outreach": 1,
-          "community health visit": 1,
-          "community outreach": 1
+          "family planning outreach": 2,
+          "maternal health session": 1
         },
         "null": {
-          "null": 15,
-          "other": 1
+          "null": 16
         },
         "youth health session": {
           "youth health session": 2,
           "menstrual hygiene session": 1,
-          "null": 1,
-          "community outreach": 1
+          "null": 2
         },
         "savings group meeting": {
-          "community health visit": 1,
+          "maternal health session": 1,
           "other": 1,
           "null": 1
         },
@@ -149,7 +146,7 @@
       "id": "msg_003",
       "predicted": {
         "status": "completed",
-        "activity_type": "community health visit",
+        "activity_type": "maternal health session",
         "activity_description": null,
         "location": null,
         "participant_count": 31,
@@ -187,7 +184,7 @@
       "id": "msg_005",
       "predicted": {
         "status": "neither",
-        "activity_type": "other",
+        "activity_type": null,
         "activity_description": null,
         "location": null,
         "participant_count": null,
@@ -207,7 +204,7 @@
       "predicted": {
         "status": "planned",
         "activity_type": "youth health session",
-        "activity_description": "We’re planning another youth health session on Friday morning.",
+        "activity_description": null,
         "location": null,
         "participant_count": 25,
         "referrals": null,
@@ -244,7 +241,7 @@
       "id": "msg_008",
       "predicted": {
         "status": "completed",
-        "activity_type": "community outreach",
+        "activity_type": "family planning outreach",
         "activity_description": "Nakuru outreach",
         "location": "Nakuru",
         "participant_count": 31,
@@ -395,8 +392,8 @@
     {
       "id": "msg_016",
       "predicted": {
-        "status": "completed",
-        "activity_type": "community outreach",
+        "status": "neither",
+        "activity_type": null,
         "activity_description": null,
         "location": null,
         "participant_count": 42,
@@ -415,7 +412,7 @@
       "id": "msg_017",
       "predicted": {
         "status": "completed",
-        "activity_type": "community health visit",
+        "activity_type": "maternal health session",
         "activity_description": null,
         "location": null,
         "participant_count": 19,
@@ -547,7 +544,7 @@
     {
       "id": "msg_024",
       "predicted": {
-        "status": "completed",
+        "status": "neither",
         "activity_type": "community health visit",
         "activity_description": "they visited 14 homes today and around 21 women received health information",
         "location": null,

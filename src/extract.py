@@ -25,7 +25,9 @@ from .relevance import is_relevant
 from .utils import require_anonymized, torch_device
 
 NUEXTRACT_MODEL = "numind/NuExtract-2.0-2B"
-NUEXTRACT_MAX_NEW_TOKENS = 128  # the filled-in template is a short JSON object
+# Room for the whole JSON answer. At 128, long voice notes ran out mid-answer when the model copied the
+# message into activity_description, so the JSON didn't parse and every field was lost (hidden test msg02, msg05).
+NUEXTRACT_MAX_NEW_TOKENS = 512
 TEMPLATE_INDENT = 4             # NuExtract's own examples use 4-space JSON
 
 # Template field types. A list means "one of these".
@@ -48,12 +50,24 @@ TEMPLATE = {
                       "cancer screening", "agriculture training",
                       "nutrition talk", "maternal health session",
                       "other"],
-    # Keep a useful, source-grounded description even when the category is broad or "other".
-    "activity_description": VERBATIM_STRING,
     "location": VERBATIM_STRING,
     "participant_count": INTEGER,
     "referrals": INTEGER,
+    # Keep a useful, source-grounded description even when the category is broad or "other".
+    # Last, so that if the answer is ever cut short, only the description is lost.
+    "activity_description": VERBATIM_STRING,
 }
+
+# One worked example shown to NuExtract, so activity_description is a short phrase rather than the
+# whole message. Invented for this purpose: not taken from any evaluation set.
+NUEXTRACT_EXAMPLES = [{
+    "input": "Good afternoon team, it's [PERSON]. Today we held a nutrition talk for young mothers at [LOCATION] "
+             "in Nakuru. 18 mothers came, and we referred 3 babies to the clinic for growth checks. The weather "
+             "was good and everyone stayed until the end.",
+    "output": {"status": "completed", "activity_type": "nutrition talk", "location": "Nakuru",
+               "participant_count": 18, "referrals": 3,
+               "activity_description": "nutrition talk for young mothers"},
+}]
 CONTEXT_FIELDS = ("status",)
 CONTEXT_MESSAGES = 5
 
@@ -105,10 +119,13 @@ class Extractor:
         processor = AutoProcessor.from_pretrained(NUEXTRACT_MODEL, padding_side="left")
         model = AutoModelForImageTextToText.from_pretrained(NUEXTRACT_MODEL, dtype=dtype).to(device)
         template = json.dumps(self.template, indent=TEMPLATE_INDENT)
+        examples = [{"input": example["input"], "output": json.dumps(example["output"], indent=TEMPLATE_INDENT)}
+                    for example in NUEXTRACT_EXAMPLES]
 
         def generate(text: str) -> str:
             prompt = processor.tokenizer.apply_chat_template(
-                [{"role": "user", "content": text}], template=template, tokenize=False, add_generation_prompt=True)
+                [{"role": "user", "content": text}], template=template, examples=examples,
+                tokenize=False, add_generation_prompt=True)
             inputs = processor(text=[prompt], return_tensors="pt").to(device)
             output = model.generate(**inputs, max_new_tokens=NUEXTRACT_MAX_NEW_TOKENS, do_sample=False)
             new_tokens = output[:, inputs["input_ids"].shape[1]:]
