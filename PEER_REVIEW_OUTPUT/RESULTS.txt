@@ -1,0 +1,2 @@
+This folder contains our peer analysis of Dandelion 3
+See complete breakdown in WEEK 9 of our README.md

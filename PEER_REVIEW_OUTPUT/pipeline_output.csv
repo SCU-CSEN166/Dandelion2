@@ -1,0 +1,38 @@
+Message_id,anonymized_text,relevance,activity_type,participants,duplicate_of
+0,Good morning team! Hope everyone slept well 😊,Chit-chat,,,none
+1,Morning! Ready for today's visits,Chit-chat,,,none
+2,"Visited [PERSON]'s homestead today, gave 2 goats as part of the livelihood program. She was [AGE] and very happy with the support.",Event,gave 2 goats as part of the livelihood program,,none
+3,Also left some information pamphlets about the livelihood program with her.,Event,gave 2 goats as part of the livelihood program,,2
+4,"lol did anyone see the match last night, that final goal was crazy",Chit-chat,,,none
+5,"Conducted a nutrition training session for 14 mothers at the [LOCATION] community hall this morning. Went well, lots of questions.",Event,nutrition training session,14,none
+6,Can someone send me the WiFi password for the office again,Chit-chat,,,none
+7,Followed up with patient [PERSON]. [AGE] on his TB medication adherence. He has been taking his doses as scheduled.,Event,health_visit,,none
+8,Happy birthday [PERSON]!! 🎉🎂 hope you have a great one,Chit-chat,,,none
+9,"Delivered mosquito nets to 8 households in the [LOCATION] area, all households confirmed receipt.",Event,distribution,8,none
+10,"thank you so much everyone, this group is the best",Chit-chat,,,none
+11,"Attempted a follow-up call to beneficiary at [PHONE] regarding the seed distribution, no answer, will try again tomorrow.",Event,other,,none
+12,"ugh traffic is so bad today, going to be late to the next stop",Chit-chat,,,none
+13,"Provided prenatal checkup for [PERSON] at her home, pregnancy progressing normally, next visit scheduled in 2 weeks.",Event,next visit,,none
+14,"anyone have a good recipe for ugali, want to try something new tonight",Chit-chat,,,none
+15,Ran a hygiene and handwashing training for 20 schoolchildren at the local primary school today.,Event,ran a hygiene and handwashing training,,none
+16,"🙏 blessings to everyone, stay safe out there today",Event,other,,none
+17,Distributed 15 food packages to households affected by the recent flooding near the river.,Event,distribution,,none
+18,what time is tomorrow's team meeting again?,Chit-chat,,,none
+19,"Checked in on elderly beneficiary [AGE] who received livelihood support last month, chickens are doing well and she sold eggs at the market.",Event,livelihood_distribution,,none
+20,"haha this meme is so funny, sending it to the group",Chit-chat,,,none
+21,"Completed intake for a new household referred by the local chief, 5 members, will schedule first livelihood assessment visit next week.",Event,will schedule first livelihood assessment visit,5,none
+22,"it's so hot today, can't wait to get some shade",Chit-chat,,,none
+23,Gave out seed packets (maize and beans) to 10 farmers in the cooperative as planned.,Event,livelihood_distribution,10,none
+24,"see you all tomorrow, have a good evening!",Chit-chat,,,none
+25,"Also confirming [PERSON]'s homestead received the 2 goats from the livelihood program today, she seemed very pleased.",Event,gave 2 goats as part of the livelihood program,,2
+26,"Sorted the usual with the [PERSON] family, all good.",Chit-chat,,,none
+27,Updated [PERSON]'s contact number in our records to 0712.345.678 after her follow-up visit.,Event,after her follow-up visit,,none
+28,Delivered mosquito nets to 6 households in [LOCATION].,Event,distribution,8,9
+29,Also started a new training session for 12 farmers on composting.,Event,also started a new training,12,none
+30,Checking on the [PERSON] household's new goat shed construction.,Event,livelihood_distribution,,none
+31,"Materials for the shed were enough, roofing to finish tomorrow.",Event,livelihood_distribution,,30
+32,Helped repair the community borehole pump so it works again.,Event,other,,none
+33,Gave out twenty two blankets to families affected by the cold weather.,Event,distribution,,none
+34,The family refused the proposed support and asked us not to return.,Event,other,,none
+35,Circling back — the goat handover at the [LOCATION] place went well earlier today.,Event,livelihood_distribution,,none
+36,"Visited the [PERSON] family, gave 2 goats as part of the livelihood program, they were thrilled.",Event,gave 2 goats as part of the livelihood program,,none
