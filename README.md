@@ -456,7 +456,11 @@ Anonymization is important because names and phone numbers are protected, as wel
 - [X] Responsible AI considerations and human oversight are discussed
 - [X] Every team member's contributions are documented for every week
 
-**Final commit / release:** Add the merge commit hash after final review and code freeze.
+**Final commit / release:** https://github.com/SCU-CSEN166/Dandelion2/commit/e3bb64d32c40d28c27b0b31da7e1a34f54caa8c7
+
+Commit: e3bb64d
+Parent: e3bb942
+
 
 ---
 
